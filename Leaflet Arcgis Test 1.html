@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>ArcGIS WebScene with Markers</title>
+
+    <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css">
+    <script src="https://js.arcgis.com/4.31/"></script>
+
+    <style>
+        html, body, #viewDiv {
+            padding: 0;
+            margin: 0;
+            height: 100%;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="viewDiv"></div>
+
+    <script>
+        require([
+            "esri/WebScene",
+            "esri/views/SceneView",
+            "esri/layers/GraphicsLayer",
+            "esri/Graphic"
+        ], function (WebScene, SceneView, GraphicsLayer, Graphic) {
+
+            const scene = new WebScene({
+                portalItem: {
+                    id: "fa7ff6e893ac4d738ea4202ccbb44a04"
+                }
+            });
+
+            const view = new SceneView({
+                container: "viewDiv",
+                map: scene,
+                camera: {
+                    position: {
+                        longitude: -79.24396238,
+                        latitude: 37.15303588,
+                        z: 246.362
+                    },
+                    heading: 213.982,
+                    tilt: 63.98
+                }
+            });
+
+            const markerLayer = new GraphicsLayer();
+            scene.add(markerLayer);
+
+            const marker = new Graphic({
+                geometry: {
+                    type: "point",
+                    longitude: -79.24729225255646,
+                    latitude: 37.15720116706461,
+                    z: 200
+                },
+
+                symbol: {
+                    type: "point-3d",
+                    symbolLayers: [{
+                        type: "icon",
+                        resource: { primitive: "circle" },
+                        material: { color: "red" },
+                        size: 16,
+                        outline: {
+                            color: "white",
+                            size: 2
+                        }
+                    }]
+                },
+
+                popupTemplate: {
+                    title: "My Marker",
+                    content: "This is the moved marker."
+                }
+            });
+
+            markerLayer.add(marker);
+
+        });
+    </script>
+</body>
+</html>
